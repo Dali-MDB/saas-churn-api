@@ -5,13 +5,27 @@ from pydantic import BaseModel, Field
 from enum import Enum
 import pandas as pd
 from typing import Literal
+import subprocess
+import sys
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "models" / "model.joblib"
+TRAIN_SCRIPT = BASE_DIR / "src" / "train.py"
 
 model = None
 
 @asynccontextmanager
 async def life_span(app: FastAPI):
     global model
-    model = joblib.load("models/model.joblib")
+    if not MODEL_PATH.exists():
+        print(f"Model not found at {MODEL_PATH}. Running training script...")
+        subprocess.run(
+            [sys.executable, str(TRAIN_SCRIPT)],
+            check=True,
+            cwd=BASE_DIR,
+        )
+    model = joblib.load(MODEL_PATH)
     yield
 
 

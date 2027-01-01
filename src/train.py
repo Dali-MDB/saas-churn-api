@@ -86,7 +86,7 @@ final_pipeline = Pipeline(
 
 final_pipeline.fit(X_train, y_train)
 
-model_path = Path("../models/model.joblib")
-model_path.parent.mkdir(parents=True, exist_ok=True)
-joblib.dump(final_pipeline, model_path)
-print(f"Saved tuned model pipeline to {model_path}")
+
+MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+joblib.dump(final_pipeline, MODEL_PATH)
+print(f"Saved tuned model pipeline to {MODEL_PATH}")
